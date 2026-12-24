@@ -1,0 +1,1580 @@
+<!-- ... existing code ... -->
+  <title>Maaf ya Sayang ☕💕 — Surat &amp; Kenangan Manis</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            kenangan: {
+              crimson: '#841622',
+              maroon: '#6E2430',
+              red: '#BC1412',
+              cream: '#FCF6F2',
+              aren: '#F4EEE3',
+              espresso: '#221812',
+              caramel: '#C58B59',
+              latte: '#E8D8C8',
+            },
+          },
+          fontFamily: {
+            display: ['"Fredoka"', 'cursive', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          keyframes: {
+            floatSlow: {
+              '0%, 100%': { transform: 'translateY(0px) rotate(-1.5deg)' },
+              '50%': { transform: 'translateY(-10px) rotate(1.5deg)' },
+            },
+            heartbeat: {
+              '0%, 100%': { transform: 'scale(1)' },
+              '14%': { transform: 'scale(1.18)' },
+              '28%': { transform: 'scale(1)' },
+              '42%': { transform: 'scale(1.12)' },
+              '70%': { transform: 'scale(1)' },
+            },
+            twinkle: {
+              '0%, 100%': { opacity: '0.35', transform: 'scale(0.85)' },
+              '50%': { opacity: '1', transform: 'scale(1.15)' },
+            },
+            popIn: {
+              '0%': { opacity: '0', transform: 'scale(0.92) translateY(12px)' },
+              '100%': { opacity: '1', transform: 'scale(1) translateY(0)' },
+            },
+          },
+          animation: {
+            floatSlow: 'floatSlow 4s ease-in-out infinite',
+            heartbeat: 'heartbeat 1.8s ease-in-out infinite',
+            twinkle: 'twinkle 2.8s ease-in-out infinite',
+            popIn: 'popIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Animasi tambahan untuk konfeti hati & kopi serta scrollbar lembut bernuansa Kopi Kenangan */
+    @keyframes confettiFall {
+      0% {
+        transform: translateY(-10vh) rotate(0deg) scale(0.8);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(105vh) rotate(540deg) scale(1.15);
+        opacity: 0;
+      }
+    }
+
+    .confetti-piece {
+      position: fixed;
+      top: -36px;
+      pointer-events: none;
+      z-index: 90;
+      animation: confettiFall linear forwards;
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(244, 238, 227, 0.8);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(132, 22, 34, 0.35);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(132, 22, 34, 0.65);
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-[#FCF6F2] text-[#221812] font-sans antialiased selection:bg-[#F4EEE3] selection:text-[#841622] overflow-x-hidden">
+  <!-- Wadah konfeti saat tombol maaf ditekan -->
+  <div id="confettiLayer" class="fixed inset-0 pointer-events-none z-50 overflow-hidden"></div>
+
+  <!-- Toast / Message Box pengganti alert() -->
+  <div
+    id="toastBox"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[100] hidden items-center gap-2.5 px-5 py-3 rounded-2xl bg-[#221812]/95 text-[#FCF6F2] text-sm font-medium shadow-xl backdrop-blur-md border border-[#C58B59]/30 transition-all duration-300"
+  >
+    <span id="toastIcon" class="text-base">☕</span>
+    <span id="toastText">Perubahan tersimpan!</span>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 1. TAMPILAN DEPAN LUCU (SPLASH / LANDING SCREEN)                      -->
+  <!-- ===================================================================== -->
+  <section
+    id="splashScreen"
+    class="relative min-h-screen w-full flex flex-col items-center justify-center px-4 py-10 transition-all duration-500 overflow-hidden"
+  >
+    <!-- Lapisan gambar background kustom (jika dipilih) & overlay lembut agar teks selalu terbaca -->
+    <div id="splashCustomBgImage" class="absolute inset-0 bg-cover bg-center hidden"></div>
+    <div id="splashBgOverlay" class="absolute inset-0 bg-[#FCF6F2]/45 backdrop-blur-[2px] hidden"></div>
+
+    <!-- Dekorasi bintang, biji kopi & kilau lucu di latar belakang -->
+    <div aria-hidden="true" class="pointer-events-none absolute inset-0 overflow-hidden">
+      <span class="absolute top-10 left-[8%] text-2xl sm:text-3xl animate-twinkle">✨</span>
+      <span class="absolute top-20 right-[10%] text-2xl sm:text-3xl animate-floatSlow">☕</span>
+      <span class="absolute bottom-24 left-[12%] text-xl sm:text-2xl animate-floatSlow" style="animation-delay: 1s;">🤎</span>
+      <span class="absolute bottom-16 right-[12%] text-2xl sm:text-3xl animate-twinkle" style="animation-delay: 0.9s;">🍊</span>
+      <span class="hidden sm:block absolute top-1/3 left-[5%] text-xl animate-twinkle" style="animation-delay: 1.5s;">💫</span>
+      <span class="hidden sm:block absolute top-1/2 right-[6%] text-xl animate-floatSlow" style="animation-delay: 0.5s;">🥐</span>
+    </div>
+
+    <!-- Tombol cepat buka customizer dari layar depan -->
+    <div class="relative z-10 w-full max-w-2xl flex justify-end mb-3">
+      <button
+        type="button"
+        data-open-customizer="splash"
+        class="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-[#FCF6F2]/90 hover:bg-white text-[#841622] font-semibold text-xs sm:text-sm shadow-md hover:shadow-lg border border-[#C58B59]/40 backdrop-blur-md transition-all active:scale-95 cursor-pointer"
+      >
+        <span>🎨</span>
+        <span>Kustomisasi Depan</span>
+      </button>
+    </div>
+
+    <!-- Kartu utama tampilan depan yang lucu -->
+    <div
+      id="splashCard"
+      class="relative z-10 w-full max-w-xl rounded-[2rem] bg-[#FCF6F2]/90 backdrop-blur-xl border-2 border-white shadow-[0_24px_60px_-15px_rgba(132,22,34,0.22)] p-6 sm:p-10 text-center animate-popIn"
+    >
+      <!-- Badge kecil imut di atas -->
+      <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#F4EEE3] border border-[#C58B59]/35 text-[#841622] text-xs font-semibold mb-5 shadow-inner">
+        <span>☕</span>
+        <span>Secangkir Maaf &amp; Cinta Buat Kamu</span>
+      </div>
+
+      <!-- Ilustrasi SVG Kapibara Menggemaskan dengan Cangkir Kopi & Hati Kecil -->
+      <div class="mx-auto mb-6 w-36 h-36 sm:w-44 sm:h-44 rounded-3xl bg-gradient-to-br from-[#F4EEE3] via-[#FCF6F2] to-[#E8D8C8] border border-[#C58B59]/35 flex items-center justify-center shadow-inner animate-floatSlow">
+        <svg viewBox="0 0 180 180" class="w-32 h-32 sm:w-40 sm:h-40 overflow-visible" role="img" aria-label="Ilustrasi kapibara lucu memegang cangkir kopi hangat dan hati kecil">
+          <!-- Uap hangat dari cangkir kopi -->
+          <path d="M126 98 Q123 90 127 83" fill="none" stroke="#C58B59" stroke-width="2.5" stroke-linecap="round" opacity="0.8" />
+          <path d="M135 96 Q138 87 134 80" fill="none" stroke="#C58B59" stroke-width="2.5" stroke-linecap="round" opacity="0.65" />
+
+          <!-- Telinga kecil bulat khas kapibara -->
+          <ellipse cx="52" cy="56" rx="11" ry="9" transform="rotate(-18 52 56)" fill="#B87D4B" stroke="#5C3A21" stroke-width="3.5" />
+          <ellipse cx="53" cy="57" rx="5.5" ry="4.5" transform="rotate(-18 53 57)" fill="#E5B082" />
+          <ellipse cx="122" cy="56" rx="11" ry="9" transform="rotate(18 122 56)" fill="#B87D4B" stroke="#5C3A21" stroke-width="3.5" />
+          <ellipse cx="121" cy="57" rx="5.5" ry="4.5" transform="rotate(18 121 57)" fill="#E5B082" />
+
+          <!-- Badan / kepala kapibara yang chubby & kalem -->
+          <rect x="40" y="54" width="96" height="84" rx="40" fill="#CFA074" stroke="#5C3A21" stroke-width="3.8" />
+          <!-- Sorotan bulu lembut di atas kepala -->
+          <path d="M74 62 Q87 56 100 62" fill="none" stroke="#E7C29F" stroke-width="3" stroke-linecap="round" />
+
+          <!-- Jeruk yuzu / mini dekorasi imut di atas kepala kapibara -->
+          <circle cx="87" cy="49" r="9" fill="#F59E0B" stroke="#92400E" stroke-width="2.5" />
+          <path d="M87 40 Q92 34 97 38 Q92 43 87 40 Z" fill="#16A34A" />
+
+          <!-- Pipi kemerahan lembut -->
+          <ellipse cx="58" cy="96" rx="8.5" ry="5" fill="#BC1412" opacity="0.22" />
+          <ellipse cx="116" cy="96" rx="8.5" ry="5" fill="#BC1412" opacity="0.22" />
+
+          <!-- Mata kapibara yang kalem dan menggemaskan -->
+          <circle cx="66" cy="84" r="6" fill="#221812" />
+          <circle cx="64" cy="82" r="2.2" fill="#FCF6F2" />
+          <circle cx="108" cy="84" r="6" fill="#221812" />
+          <circle cx="106" cy="82" r="2.2" fill="#FCF6F2" />
+
+          <!-- Moncong lebar khas kapibara -->
+          <rect x="64" y="88" width="46" height="27" rx="13.5" fill="#D8AE86" stroke="#5C3A21" stroke-width="3" />
+          <!-- Hidung persegi lembut kapibara -->
+          <rect x="79" y="91" width="16" height="10" rx="4.5" fill="#5C3A21" />
+          <!-- Senyum manis kapibara -->
+          <path d="M87 101 L87 106 M78 107 Q87 113 96 107" fill="none" stroke="#5C3A21" stroke-width="2.8" stroke-linecap="round" />
+
+          <!-- Tangan kiri kapibara memegang hati kecil merah Kopi Kenangan -->
+          <g class="animate-heartbeat" style="transform-origin: 62px 128px;">
+            <path
+              d="M62 141 C62 141 42 128 42 116 C42 109.5 47.5 106 53 106 C57.2 106 60.2 108.8 62 111.8 C63.8 108.8 66.8 106 71 106 C76.5 106 82 109.5 82 116 C82 128 62 141 62 141 Z"
+              fill="#BC1412"
+              stroke="#841622"
+              stroke-width="2.5"
+          <!-- Hati lucu yang dipegang di bawah dagu -->
+          <g class="animate-heartbeat" style="transform-origin: 90px 136px;">
+            <path
+              d="M90 152 C90 152 62 134 62 117 C62 108 70 103 78 103 C84 103 88 107 90 111 C92 107 96 103 102 103 C110 103 118 108 118 117 C118 134 90 152 90 152 Z"
+              fill="#BC1412"
+              stroke="#841622"
+              stroke-width="3"
+              stroke-linejoin="round"
+            />
+            <circle cx="77" cy="113" r="3" fill="#FCF6F2" opacity="0.9" />
+          </g>
+        </svg>
+      </div>
+
+      <!-- Judul & subjudul depan yang bisa dikustomisasi -->
+      <h1
+        id="splashTitleDisplay"
+        class="font-display text-3xl sm:text-4xl md:text-[2.6rem] font-bold text-[#221812] leading-tight mb-3 break-words"
+      >
+        Pssst... Kapibara Aja Kalem, Kamu Jangan Ngambek ya! ☕🐾
+      </h1>
+      <p
+        id="splashSubtitleDisplay"
+        class="text-[#6E2430]/85 text-sm sm:text-base md:text-lg leading-relaxed max-w-md mx-auto mb-8 break-words"
+      >
+        Ada segelas maaf hangat dan surat penuh cinta buat kamu. Klik tombol di bawah ya sayang~
+      </p>
+
+      <!-- Area tombol interaktif: Buka Pesan + Tombol "Masih Ngambek?" yang lucu & bisa menghindar -->
+      <div
+        id="splashActionArea"
+        class="relative min-h-[118px] sm:min-h-[68px] flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-4"
+      >
+        <button
+          id="btnOpenLetter"
+          type="button"
+          class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-2xl bg-gradient-to-r from-[#841622] via-[#BC1412] to-[#6E2430] hover:from-[#6E2430] hover:to-[#841622] text-[#FCF6F2] font-display font-semibold text-base sm:text-lg shadow-[0_10px_25px_-5px_rgba(132,22,34,0.45)] hover:shadow-[0_14px_30px_-5px_rgba(188,20,18,0.55)] transition-all duration-200 active:scale-95 cursor-pointer"
+        >
+          <span id="splashBtnTextDisplay">Buka Pesan ☕❤️</span>
+        </button>
+
+        <button
+          id="btnStillMad"
+          type="button"
+          class="inline-flex items-center justify-center gap-1.5 px-5 py-3 rounded-2xl bg-[#F4EEE3] hover:bg-[#E8D8C8] text-[#841622] font-semibold text-sm border-2 border-[#C58B59]/45 shadow-sm transition-all duration-200 cursor-pointer select-none"
+        >
+          <span>😤</span>
+          <span>Masih Ngambek?</span>
+        </button>
+      </div>
+
+      <!-- Pesan candaan saat tombol "Masih Ngambek?" dikejar/diklik -->
+      <p id="ngambekJokeText" class="mt-3 min-h-[20px] text-xs sm:text-sm font-medium text-[#BC1412]"></p>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 2. HALAMAN UTAMA PERMOHONAN MAAF & GALERI KENANGAN ROMANTIS           -->
+  <!-- ===================================================================== -->
+  <main id="mainLetterSection" class="hidden min-h-screen pb-20">
+    <!-- Top Bar Navigasi & Aksi -->
+    <header class="sticky top-0 z-30 bg-[#FCF6F2]/90 backdrop-blur-lg border-b border-[#C58B59]/30 shadow-sm">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span class="text-2xl shrink-0">☕</span>
+          <div class="truncate">
+            <p class="text-[11px] uppercase tracking-wider font-semibold text-[#841622]">Surat Cinta &amp; Maaf</p>
+            <p id="headerCoupleLabel" class="font-display font-bold text-[#221812] text-base sm:text-lg truncate">
+              Untuk Sayangku
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 sm:gap-2.5">
+          <button
+            id="btnPreviewSplash"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#F4EEE3] hover:bg-[#E8D8C8] text-[#841622] font-semibold text-xs sm:text-sm border border-[#C58B59]/40 transition-all active:scale-95 cursor-pointer"
+          >
+            <span>🐾</span>
+            <span class="hidden xs:inline sm:inline">Lihat Depan</span>
+          </button>
+
+          <button
+            type="button"
+            data-open-customizer="letter"
+            class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-[#841622] to-[#BC1412] hover:from-[#6E2430] hover:to-[#841622] text-[#FCF6F2] font-semibold text-xs sm:text-sm shadow-md shadow-[#841622]/25 transition-all active:scale-95 cursor-pointer"
+          >
+            <span>✨</span>
+            <span>Kustomisasi Web</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 pt-8 sm:pt-12 space-y-10">
+      <!-- Kartu Surat Permohonan Maaf -->
+      <article class="rounded-[2rem] bg-[#FCF6F2]/95 backdrop-blur-md border border-[#C58B59]/35 shadow-[0_20px_50px_-15px_rgba(132,22,34,0.18)] p-6 sm:p-10 md:p-12 relative overflow-hidden">
+        <!-- Aksen sudut lembut bernuansa kopi & marun -->
+        <div aria-hidden="true" class="pointer-events-none absolute -top-10 -right-10 w-40 h-40 rounded-full bg-gradient-to-br from-[#C58B59]/25 to-[#841622]/15 blur-2xl"></div>
+        <div aria-hidden="true" class="pointer-events-none absolute -bottom-12 -left-12 w-44 h-44 rounded-full bg-gradient-to-tr from-[#841622]/15 to-[#F4EEE3] blur-2xl"></div>
+
+        <div class="relative z-10">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F4EEE3] border border-[#C58B59]/35 text-[#841622] text-xs font-semibold mb-5">
+            <span>🤎</span>
+            <span>Dari lubuk hati yang paling dalam</span>
+          </div>
+
+          <h2 class="font-display text-2xl sm:text-3xl md:text-4xl font-bold text-[#221812] mb-2">
+            Sayangku <span id="partnerNameDisplay" class="text-[#BC1412] underline decoration-wavy decoration-[#C58B59] underline-offset-4">Cintaku</span>, aku minta maaf ya... 🥺☕
+          </h2>
+          <p id="letterSubtitleDisplay" class="text-sm sm:text-base text-[#6E2430]/85 mb-7">
+            Aku sadar sikapku tadi bikin hati kamu nggak nyaman. Kamu jauh lebih berharga dari gengsi apa pun.
+          </p>
+
+          <!-- Isi surat romantis yang bisa dikustomisasi -->
+          <div
+            id="letterBodyDisplay"
+            class="space-y-4 text-[#221812]/90 text-base sm:text-[1.0625rem] leading-relaxed sm:leading-[1.85] whitespace-pre-line bg-[#F4EEE3]/75 rounded-2xl p-5 sm:p-7 border border-[#C58B59]/30"
+          ></div>
+
+          <!-- Kutipan / alasan manis mengapa pasangan sangat berarti -->
+          <div class="mt-7 grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+            <div class="p-4 rounded-2xl bg-gradient-to-br from-[#F4EEE3] to-[#FCF6F2] border border-[#C58B59]/30">
+              <div class="text-xl mb-1.5">☕</div>
+              <p class="font-display font-semibold text-[#221812] text-sm mb-1">Hangat Seperti Kopi Pagi</p>
+              <p class="text-xs text-[#6E2430]/85 leading-relaxed">Senyum kamu selalu bikin hari-hari berat terasa jauh lebih hangat dan tenang.</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-gradient-to-br from-[#F4EEE3] to-[#FCF6F2] border border-[#C58B59]/30">
+              <div class="text-xl mb-1.5">🐾</div>
+              <p class="font-display font-semibold text-[#221812] text-sm mb-1">Janji Belajar Lebih Baik</p>
+              <p class="text-xs text-[#6E2430]/85 leading-relaxed">Aku mau terus dengerin perasaan kamu dengan sabar seperti kapibara yang kalem.</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-gradient-to-br from-[#F4EEE3] to-[#FCF6F2] border border-[#C58B59]/30">
+              <div class="text-xl mb-1.5">❤️</div>
+              <p class="font-display font-semibold text-[#221812] text-sm mb-1">Selalu Pilih Kamu</p>
+              <p class="text-xs text-[#6E2430]/85 leading-relaxed">Di setiap cerita ke depan, aku cuma mau melangkah bareng kamu.</p>
+            </div>
+          </div>
+
+          <div class="mt-7 pt-6 border-t border-[#C58B59]/30 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-sm text-[#6E2430]">
+            <div>
+              <span>Dengan penuh cinta &amp; penyesalan manis,</span>
+              <p id="senderNameDisplay" class="font-display font-bold text-[#841622] text-lg mt-0.5">Pacarmu yang Sayang Banget</p>
+            </div>
+            <button
+              type="button"
+              data-open-customizer="letter"
+              class="self-start sm:self-center inline-flex items-center gap-1.5 text-xs font-semibold text-[#841622] hover:text-[#BC1412] bg-[#F4EEE3] hover:bg-[#E8D8C8] px-3.5 py-2 rounded-xl border border-[#C58B59]/35 transition-colors cursor-pointer"
+            >
+              <span>✏️</span>
+              <span>Edit Isi Surat Ini</span>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Galeri Foto Kenangan Romantis -->
+      <section aria-labelledby="galleryHeading" class="space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 px-1">
+          <div>
+            <span class="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#841622] mb-1">
+              <span>📸</span>
+              <span>Jejak Cerita Kita</span>
+            </span>
+            <h3 id="galleryHeading" class="font-display text-2xl sm:text-3xl font-bold text-[#221812]">
+              Galeri Kenangan Manis ☕💕
+            </h3>
+            <p class="text-sm text-[#6E2430]/80 mt-1">
+              Momen-momen favorit kita yang bikin aku selalu bersyukur punya kamu.
+            </p>
+          </div>
+
+          <button
+            type="button"
+            data-open-customizer="gallery"
+            class="self-start sm:self-auto inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#F4EEE3] hover:bg-[#E8D8C8] text-[#841622] font-semibold text-xs sm:text-sm border border-[#C58B59]/40 shadow-sm transition-all active:scale-95 cursor-pointer"
+          >
+            <span>🖼️</span>
+            <span>Atur Foto &amp; Caption</span>
+          </button>
+        </div>
+
+        <div id="photoGalleryGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <!-- Diisi otomatis via JavaScript -->
+        </div>
+      </section>
+
+      <!-- Kartu Respons Manis di Akhir Halaman -->
+      <section class="rounded-[2rem] bg-gradient-to-br from-[#841622] via-[#6E2430] to-[#BC1412] text-[#FCF6F2] p-7 sm:p-10 text-center shadow-[0_20px_45px_-12px_rgba(132,22,34,0.45)]">
+        <div class="max-w-xl mx-auto">
+          <div class="text-4xl mb-3 animate-heartbeat inline-block">💖</div>
+          <h3 class="font-display text-2xl sm:text-3xl font-bold mb-2">
+            Gimana, udah luluh belum? 🥺
+          </h3>
+          <p class="text-[#F4EEE3]/95 text-sm sm:text-base mb-6 leading-relaxed">
+            Aku cuma mau hati kita kembali hangat dan damai seperti biasanya.
+          </p>
+
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+            <button
+              id="btnForgive"
+              type="button"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-2xl bg-[#FCF6F2] hover:bg-[#F4EEE3] text-[#841622] font-display font-bold text-base sm:text-lg shadow-lg transition-all active:scale-95 cursor-pointer"
+            >
+              <span>Aku Maafin Kamu 💕</span>
+            </button>
+
+            <button
+              id="btnHugReward"
+              type="button"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl bg-white/15 hover:bg-white/25 text-[#FCF6F2] font-semibold text-sm backdrop-blur-sm border border-[#F4EEE3]/35 transition-all active:scale-95 cursor-pointer"
+            >
+              <span>🤗</span>
+              <span>Minta Peluk Erat</span>
+            </button>
+          </div>
+
+          <!-- Kotak respons hangat setelah diklik -->
+          <div
+            id="forgiveResponseBox"
+            class="hidden mt-6 p-5 rounded-2xl bg-white/15 backdrop-blur-md border border-[#F4EEE3]/30 text-[#FCF6F2] animate-popIn"
+          >
+            <p id="forgiveResponseTitle" class="font-display text-xl font-bold mb-1">
+              YAYYY! Makasih banyak ya Sayang! 🎉💕
+            </p>
+            <p id="forgiveResponseDesc" class="text-sm text-[#F4EEE3] leading-relaxed">
+              Hati aku langsung lega banget! Aku sayang banget sama kamu, selamanya~
+            </p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- 3. PANEL KUSTOMISASI LANGSUNG (DRAWER / MODAL)                        -->
+  <!-- ===================================================================== -->
+  <div
+    id="customizerBackdrop"
+    class="fixed inset-0 z-50 hidden bg-[#221812]/50 backdrop-blur-xs transition-opacity"
+    aria-hidden="true"
+  ></div>
+
+  <aside
+    id="customizerDrawer"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="customizerTitle"
+    class="fixed top-0 right-0 z-[60] h-full w-full max-w-lg bg-[#FCF6F2] shadow-2xl border-l border-[#C58B59]/35 flex flex-col translate-x-full transition-transform duration-300 ease-out"
+  >
+    <!-- Header Panel Kustomisasi -->
+    <div class="px-5 py-4 border-b border-[#C58B59]/30 bg-gradient-to-r from-[#F4EEE3] via-[#FCF6F2] to-[#E8D8C8]/70 flex items-center justify-between gap-3">
+      <div>
+        <div class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#841622]">
+          <span>✨</span>
+          <span>Live Customizer</span>
+        </div>
+        <h2 id="customizerTitle" class="font-display text-xl font-bold text-[#221812]">
+          Kustomisasi Web Romantis
+        </h2>
+      </div>
+
+      <button
+        id="btnCloseCustomizer"
+        type="button"
+        aria-label="Tutup panel kustomisasi"
+        class="p-2.5 rounded-xl bg-[#FCF6F2] hover:bg-[#F4EEE3] text-[#6E2430] hover:text-[#841622] border border-[#C58B59]/35 transition-colors cursor-pointer"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Tab Navigasi Kustomisasi -->
+    <div class="px-5 pt-3 bg-[#FCF6F2] border-b border-[#C58B59]/30 flex gap-2">
+      <button
+        type="button"
+        data-customizer-tab="splash"
+        class="customizer-tab flex-1 py-2.5 px-3 rounded-t-xl text-xs sm:text-sm font-bold border-b-2 transition-all cursor-pointer"
+      >
+        🐾 Tampilan Depan
+      </button>
+      <button
+        type="button"
+        data-customizer-tab="letter"
+        class="customizer-tab flex-1 py-2.5 px-3 rounded-t-xl text-xs sm:text-sm font-bold border-b-2 transition-all cursor-pointer"
+      >
+        💌 Surat &amp; Nama
+      </button>
+      <button
+        type="button"
+        data-customizer-tab="gallery"
+        class="customizer-tab flex-1 py-2.5 px-3 rounded-t-xl text-xs sm:text-sm font-bold border-b-2 transition-all cursor-pointer"
+      >
+        📸 Foto Kenangan
+      </button>
+    </div>
+
+    <!-- Konten Tab yang Bisa Di-scroll -->
+    <div class="flex-1 overflow-y-auto p-5 space-y-6">
+      <!-- TAB 1: KUSTOMISASI TAMPILAN DEPAN -->
+      <div id="tabPanelSplash" class="space-y-5">
+        <div class="p-3.5 rounded-2xl bg-[#F4EEE3] border border-[#C58B59]/35 text-xs text-[#6E2430] flex items-start gap-2.5">
+          <span class="text-base shrink-0">💡</span>
+          <p>
+            Setiap perubahan pada teks maupun background tampilan depan langsung diterapkan secara real-time dan otomatis tersimpan.
+          </p>
+        </div>
+
+        <div>
+          <label for="inputSplashTitle" class="block text-xs font-bold uppercase tracking-wider text-[#221812] mb-1.5">
+            Judul Tampilan Depan
+          </label>
+          <input
+            id="inputSplashTitle"
+            type="text"
+            maxlength="90"
+            placeholder="Contoh: Pssst... Kapibara Aja Kalem, Kamu Jangan Ngambek ya! ☕🐾"
+            class="w-full px-4 py-2.5 rounded-xl bg-white border border-[#C58B59]/40 focus:border-[#841622] focus:ring-2 focus:ring-[#841622]/20 outline-none text-sm text-[#221812] transition-all"
+          />
+        </div>
+
+        <div>
+          <label for="inputSplashSubtitle" class="block text-xs font-bold uppercase tracking-wider text-[#221812] mb-1.5">
+            Subjudul / Ajakan Lucu
+          </label>
+          <textarea
+            id="inputSplashSubtitle"
+            rows="3"
+            maxlength="220"
+            placeholder="Tulis ajakan manis atau lucu di layar pembuka..."
+            class="w-full px-4 py-2.5 rounded-xl bg-white border border-[#C58B59]/40 focus:border-[#841622] focus:ring-2 focus:ring-[#841622]/20 outline-none text-sm text-[#221812] transition-all resize-none"
+          ></textarea>
+        </div>
+
+        <div>
+          <label for="inputSplashBtnText" class="block text-xs font-bold uppercase tracking-wider text-[#221812] mb-1.5">
+            Teks Tombol Buka
+          </label>
+          <input
+            id="inputSplashBtnText"
+            type="text"
+            maxlength="40"
+            placeholder="Contoh: Buka Pesan ☕❤️"
+            class="w-full px-4 py-2.5 rounded-xl bg-white border border-[#C58B59]/40 focus:border-[#841622] focus:ring-2 focus:ring-[#841622]/20 outline-none text-sm text-[#221812] transition-all"
+          />
+        </div>
+
+        <!-- Pilihan Tema Background Bernuansa Kopi Kenangan -->
+        <div>
+          <span class="block text-xs font-bold uppercase tracking-wider text-[#221812] mb-2">
+            Tema Warna &amp; Gradien Background Depan
+          </span>
+          <div class="grid grid-cols-2 gap-2.5">
+            <button
+              type="button"
+              data-bg-preset="kenangan-cream"
+              class="bg-preset-btn flex items-center gap-2.5 p-3 rounded-xl border-2 text-left transition-all cursor-pointer"
+            >
+              <span class="w-7 h-7 rounded-lg bg-gradient-to-br from-[#FCF6F2] via-[#F4EEE3] to-[#E8D8C8] border border-[#C58B59]/60 shrink-0"></span>
+              <span class="text-xs font-semibold text-[#221812]">Krim Aren Kenangan</span>
+            </button>
+
+            <button
+              type="button"
+              data-bg-preset="crimson-latte"
+              class="bg-preset-btn flex items-center gap-2.5 p-3 rounded-xl border-2 text-left transition-all cursor-pointer"
+            >
+              <span class="w-7 h-7 rounded-lg bg-gradient-to-br from-[#F4EEE3] via-[#FCF6F2] to-[#841622]/25 border border-[#841622]/40 shrink-0"></span>
+              <span class="text-xs font-semibold text-[#221812]">Marun &amp; Susu</span>
+            </button>
+
+            <button
+              type="button"
+              data-bg-preset="caramel-warm"
+              class="bg-preset-btn flex items-center gap-2.5 p-3 rounded-xl border-2 text-left transition-all cursor-pointer"
+            >
+              <span class="w-7 h-7 rounded-lg bg-gradient-to-br from-[#E8D8C8] via-[#F4EEE3] to-[#C58B59]/35 border border-[#C58B59]/60 shrink-0"></span>
+              <span class="text-xs font-semibold text-[#221812]">Karamel Hangat</span>
+            </button>
+
+            <button
+              type="button"
+              data-bg-preset="espresso-night"
+              class="bg-preset-btn flex items-center gap-2.5 p-3 rounded-xl border-2 text-left transition-all cursor-pointer"
+            >
+              <span class="w-7 h-7 rounded-lg bg-gradient-to-br from-[#221812] via-[#6E2430] to-[#841622] border border-[#C58B59]/60 shrink-0"></span>
+              <span class="text-xs font-semibold text-[#221812]">Espresso &amp; Marun</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Upload Gambar Background Sendiri atau URL -->
+        <div class="p-4 rounded-2xl bg-[#F4EEE3]/70 border border-[#C58B59]/35 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-[#221812]">
+              Background Gambar Sendiri
+            </span>
+            <button
+              id="btnClearCustomSplashBg"
+              type="button"
+              class="text-xs font-semibold text-[#BC1412] hover:underline cursor-pointer"
+            >
+              Hapus Gambar
+            </button>
+          </div>
+
+          <label class="flex flex-col items-center justify-center gap-1.5 p-4 rounded-xl border-2 border-dashed border-[#C58B59] hover:border-[#841622] bg-white cursor-pointer transition-colors">
+            <span class="text-xl">📁</span>
+            <span class="text-xs font-semibold text-[#841622]">Pilih file gambar dari perangkat</span>
+            <span class="text-[11px] text-[#6E2430]/70">JPG, PNG, atau WebP (disarankan &lt; 2MB)</span>
+            <input id="inputSplashBgFile" type="file" accept="image/*" class="hidden" />
+          </label>
+
+          <div>
+            <label for="inputSplashBgUrl" class="block text-[11px] font-semibold text-[#6E2430] mb-1">
+              Atau tempel link / URL gambar:
+            </label>
+            <div class="flex gap-2">
+              <input
+                id="inputSplashBgUrl"
+                type="url"
+                placeholder="https://contoh.com/kapibara-lucu.jpg"
+                class="flex-1 px-3 py-2 rounded-xl bg-white border border-[#C58B59]/40 focus:border-[#841622] outline-none text-xs"
+              />
+              <button
+                id="btnApplySplashBgUrl"
+                type="button"
+                class="px-3.5 py-2 rounded-xl bg-[#841622] hover:bg-[#6E2430] text-[#FCF6F2] text-xs font-semibold transition-colors cursor-pointer"
+              >
+                Pakai
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: KUSTOMISASI SURAT & NAMA -->
+      <div id="tabPanelLetter" class="hidden space-y-5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label for="inputPartnerName" class="block text-xs font-bold uppercase tracking-wider text-[#221812] mb-1.5">
+              Nama Panggilan Pasangan
+            </label>
+            <input
+              id="inputPartnerName"
+              type="text"
+              maxlength="40"
+              placeholder="Contoh: Bubub / Naya / Sayang"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#C58B59]/40 focus:border-[#841622] focus:ring-2 focus:ring-[#841622]/20 outline-none text-sm"
+            />
+          </div>
+
+          <div>
+            <label for="inputSenderName" class="block text-xs font-bold uppercase tracking-wider text-[#221812] mb-1.5">
+              Nama Pengirim (Kamu)
+            </label>
+            <input
+              id="inputSenderName"
+              type="text"
+              maxlength="45"
+              placeholder="Contoh: Pacarmu yang Sayang"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#C58B59]/40 focus:border-[#841622] focus:ring-2 focus:ring-[#841622]/20 outline-none text-sm"
+            />
+          </div>
+        </div>
+
+        <div>
+          <label for="inputLetterSubtitle" class="block text-xs font-bold uppercase tracking-wider text-[#221812] mb-1.5">
+            Kalimat Pembuka Kecil
+          </label>
+          <input
+            id="inputLetterSubtitle"
+            type="text"
+            maxlength="150"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#C58B59]/40 focus:border-[#841622] focus:ring-2 focus:ring-[#841622]/20 outline-none text-sm"
+          />
+        </div>
+
+        <div>
+          <label for="inputLetterBody" class="block text-xs font-bold uppercase tracking-wider text-[#221812] mb-1.5">
+            Isi Surat Permohonan Maaf Romantis
+          </label>
+          <textarea
+            id="inputLetterBody"
+            rows="9"
+            maxlength="2500"
+            placeholder="Tulis surat permintaan maaf yang tulus dan romantis di sini..."
+            class="w-full px-4 py-3 rounded-xl bg-white border border-[#C58B59]/40 focus:border-[#841622] focus:ring-2 focus:ring-[#841622]/20 outline-none text-sm leading-relaxed"
+          ></textarea>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-[#F4EEE3]/80 border border-[#C58B59]/35 space-y-3">
+          <span class="block text-xs font-bold uppercase tracking-wider text-[#841622]">
+            Pesan Balasan Saat Diklik "Aku Maafin Kamu 💕"
+          </span>
+          <input
+            id="inputForgiveTitle"
+            type="text"
+            maxlength="80"
+            placeholder="Judul balasan manis..."
+            class="w-full px-3.5 py-2 rounded-xl bg-white border border-[#C58B59]/40 focus:border-[#841622] outline-none text-sm"
+          />
+          <textarea
+            id="inputForgiveDesc"
+            rows="2"
+            maxlength="220"
+            placeholder="Pesan lanjutan setelah dimaafkan..."
+            class="w-full px-3.5 py-2 rounded-xl bg-white border border-[#C58B59]/40 focus:border-[#841622] outline-none text-sm resize-none"
+          ></textarea>
+        </div>
+      </div>
+
+      <!-- TAB 3: KUSTOMISASI FOTO KENANGAN -->
+      <div id="tabPanelGallery" class="hidden space-y-5">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <h3 class="text-sm font-bold text-[#221812]">Daftar Foto &amp; Caption Kenangan</h3>
+            <p class="text-xs text-[#6E2430]/80">Upload foto dari HP/komputer, pakai URL, atau edit caption romantis.</p>
+          </div>
+          <button
+            id="btnAddPhotoItem"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#841622] hover:bg-[#6E2430] text-[#FCF6F2] text-xs font-semibold shadow-sm transition-colors cursor-pointer shrink-0"
+          >
+            <span>+</span>
+            <span>Tambah Foto</span>
+          </button>
+        </div>
+
+        <div id="customizerPhotoList" class="space-y-4">
+          <!-- Diisi otomatis via JavaScript -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer Panel Kustomisasi -->
+    <div class="px-5 py-3.5 border-t border-[#C58B59]/30 bg-[#F4EEE3]/90 flex flex-wrap items-center justify-between gap-2.5">
+      <button
+        id="btnResetDefaults"
+        type="button"
+        class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white hover:bg-[#FCF6F2] text-[#BC1412] border border-[#C58B59]/45 text-xs font-semibold transition-colors cursor-pointer"
+      >
+        <span>🔄</span>
+        <span>Reset ke Bawaan</span>
+      </button>
+
+      <div class="flex items-center gap-2">
+        <span class="text-[11px] text-[#6E2430] hidden sm:inline">Tersimpan otomatis</span>
+        <button
+          id="btnDoneCustomizer"
+          type="button"
+          class="px-5 py-2 rounded-xl bg-[#221812] hover:bg-[#6E2430] text-[#FCF6F2] text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
+        >
+          Selesai
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <script>
+    /**
+     * =========================================================================
+     * KONFIGURASI DEFAULT & PENYIMPANAN LOKAL (LOCAL STORAGE)
+     * =========================================================================
+     */
+    const STORAGE_KEY = 'romantic_apology_capybara_kenangan_v1';
+
+    // Placeholder gambar bernuansa Kopi Kenangan untuk kenangan awal
+    function createMemoryPlaceholder(label, bgHex, accentHex, emoji) {
+      return `https://placehold.co/800x560/${bgHex}/${accentHex}?text=${encodeURIComponent(emoji + ' ' + label)}`;
+    }
+
+    const DEFAULT_STATE = {
+      viewMode: 'splash', // 'splash' | 'letter'
+      splash: {
+        title: 'Pssst... Kapibara Aja Kalem, Kamu Jangan Ngambek ya! ☕🐾',
+        subtitle: 'Ada segelas maaf hangat dan surat penuh cinta buat kamu. Klik tombol di bawah ya sayang~',
+        buttonText: 'Buka Pesan ☕❤️',
+        bgPreset: 'kenangan-cream', // 'kenangan-cream' | 'crimson-latte' | 'caramel-warm' | 'espresso-night'
+        customBgImage: '', // data URL atau URL gambar
+      },
+      letter: {
+        partnerName: 'Cintaku',
+        senderName: 'Pacarmu yang Sayang Banget',
+        subtitle: 'Aku sadar sikapku tadi bikin hati kamu nggak nyaman. Kamu jauh lebih berharga dari gengsi apa pun.',
+        body: `Hai sayangku, maafin aku ya kalau tadi ada kata-kata atau sikapku yang bikin kamu sedih, kecewa, atau ngerasa kurang diperhatiin.\n\nJujur, pas lihat kamu lagi diem atau ngambek, rasanya hati aku ikut nggak tenang. Kamu itu salah satu hal paling berharga dalam hidupku, dan aku nggak pernah mau bikin mata indah kamu berkaca-kaca karena salahku.\n\nMakasih udah selalu sabar menghadapi sifatku yang kadang masih kurang peka. Aku janji bakal terus belajar lebih kalem seperti kapibara, lebih banyak dengerin, dan bikin kamu ngerasa dicintai setiap hari. Peluk hangat + kopi kesukaan kamu dulu ya... 🥺☕`,
+        forgiveTitle: 'YAYYY! Makasih banyak ya Sayang! 🎉☕',
+        forgiveDesc: 'Hati aku langsung lega banget! Aku janji bakal lebih sayang dan perhatian lagi sama kamu. Love you so much! ❤️',
+      },
+      photos: [
+        {
+          id: 'photo-1',
+          src: createMemoryPlaceholder('Ngopi & Jalan Bareng', 'F4EEE3', '841622', '☕'),
+          caption: 'Salah satu hari favoritku karena bisa ngobrol hangat dan ketawa-ketawa bareng kamu.',
+          dateLabel: 'Kenangan Manis #1',
+        },
+        {
+          id: 'photo-2',
+          src: createMemoryPlaceholder('Obrolan & Cerita Seru', 'F4EEE3', '841622', ' hangat'),
+          caption: 'Dari obrolan random sampai rencana masa depan, semuanya selalu seru kalau bareng kamu.',
+          dateLabel: 'Kenangan Manis #2',
+        },
+        {
+          id: 'photo-3',
+          src: createMemoryPlaceholder('Senyum Favoritku', 'F4EEE3', '6E2430', '✨'),
+          caption: 'Senyum kamu selalu jadi obat paling ampuh buat segala capekku.',
+          dateLabel: 'Kenangan Manis #3',
+        },
+      ],
+    };
+
+    // Tema preset tampilan depan bernuansa Kopi Kenangan
+    const BG_PRESETS = {
+      'kenangan-cream': {
+        classes: 'bg-gradient-to-br from-[#FCF6F2] via-[#F4EEE3] to-[#E8D8C8]',
+        isDark: false,
+      },
+      'crimson-latte': {
+        classes: 'bg-gradient-to-br from-[#F4EEE3] via-[#FCF6F2] to-[#841622]/20',
+        isDark: false,
+      },
+      'caramel-warm': {
+        classes: 'bg-gradient-to-br from-[#E8D8C8] via-[#F4EEE3] to-[#C58B59]/30',
+        isDark: false,
+      },
+      'espresso-night': {
+        classes: 'bg-gradient-to-br from-[#221812] via-[#6E2430] to-[#841622]',
+        isDark: true,
+      },
+    };
+
+    let appState = loadState();
+    let toastTimer = null;
+    let ngambekCount = 0;
+
+    /**
+     * Memuat state dari localStorage dengan perlindungan try/catch.
+     */
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(DEFAULT_STATE);
+        const parsed = JSON.parse(raw);
+
+        return {
+          viewMode: parsed.viewMode === 'letter' ? 'letter' : 'splash',
+          splash: {
+            ...DEFAULT_STATE.splash,
+            ...(parsed.splash || {}),
+          },
+          letter: {
+            ...DEFAULT_STATE.letter,
+            ...(parsed.letter || {}),
+          },
+          photos: Array.isArray(parsed.photos) && parsed.photos.length > 0
+            ? parsed.photos
+            : structuredClone(DEFAULT_STATE.photos),
+        };
+      } catch (err) {
+        console.warn('Gagal memuat data lokal, menggunakan bawaan:', err);
+        return structuredClone(DEFAULT_STATE);
+      }
+    }
+
+    /**
+     * Menyimpan state ke localStorage secara aman.
+     */
+    function saveState(showToastMsg = false, message = 'Perubahan tersimpan!') {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+        if (showToastMsg) {
+          showToast(message, '☕');
+        }
+      } catch (err) {
+        console.warn('Gagal menyimpan ke localStorage (kemungkinan ukuran gambar terlalu besar):', err);
+        showToast('Gambar terlalu besar untuk disimpan permanen, tapi tetap tampil sekarang.', '⚠️');
+      }
+    }
+
+    /**
+     * Menampilkan notifikasi kecil (toast) pengganti alert().
+     */
+    function showToast(message, icon = '☕') {
+      const toastBox = document.getElementById('toastBox');
+      const toastText = document.getElementById('toastText');
+      const toastIcon = document.getElementById('toastIcon');
+      if (!toastBox || !toastText || !toastIcon) return;
+
+      toastText.textContent = message;
+      toastIcon.textContent = icon;
+
+      toastBox.classList.remove('hidden');
+      toastBox.classList.add('flex');
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastBox.classList.add('hidden');
+        toastBox.classList.remove('flex');
+      }, 2600);
+    }
+
+    /**
+     * =========================================================================
+     * RENDER TAMPILAN DEPAN, HALAMAN SURAT & GALERI
+     * =========================================================================
+     */
+    function renderAll() {
+      renderViewMode();
+      renderSplash();
+      renderLetter();
+      renderGallery();
+      syncCustomizerInputs();
+    }
+
+    /**
+     * Mengatur apakah tampilan depan atau halaman utama surat yang terlihat.
+     */
+    function renderViewMode() {
+      const splashEl = document.getElementById('splashScreen');
+      const letterEl = document.getElementById('mainLetterSection');
+
+      if (appState.viewMode === 'letter') {
+        splashEl.classList.add('hidden');
+        letterEl.classList.remove('hidden');
+      } else {
+        letterEl.classList.add('hidden');
+        splashEl.classList.remove('hidden');
+      }
+    }
+
+    /**
+     * Merender teks dan background tampilan depan kapibara bernuansa Kopi Kenangan.
+     */
+    function renderSplash() {
+      const splashScreen = document.getElementById('splashScreen');
+      const splashCustomBgImage = document.getElementById('splashCustomBgImage');
+      const splashBgOverlay = document.getElementById('splashBgOverlay');
+      const splashCard = document.getElementById('splashCard');
+      const titleEl = document.getElementById('splashTitleDisplay');
+      const subtitleEl = document.getElementById('splashSubtitleDisplay');
+      const btnTextEl = document.getElementById('splashBtnTextDisplay');
+
+      titleEl.textContent = appState.splash.title.trim() || DEFAULT_STATE.splash.title;
+      subtitleEl.textContent = appState.splash.subtitle.trim() || DEFAULT_STATE.splash.subtitle;
+      btnTextEl.textContent = appState.splash.buttonText.trim() || DEFAULT_STATE.splash.buttonText;
+
+      // Bersihkan kelas preset sebelumnya
+      Object.values(BG_PRESETS).forEach((preset) => {
+        preset.classes.split(' ').forEach((cls) => splashScreen.classList.remove(cls));
+      });
+
+      const activePreset = BG_PRESETS[appState.splash.bgPreset] || BG_PRESETS['kenangan-cream'];
+      activePreset.classes.split(' ').forEach((cls) => splashScreen.classList.add(cls));
+
+      // Jika ada gambar background kustom
+      const bgUrl = (appState.splash.customBgImage || '').trim();
+      if (bgUrl) {
+        splashCustomBgImage.style.backgroundImage = `url("${bgUrl.replace(/"/g, '%22')}")`;
+        splashCustomBgImage.classList.remove('hidden');
+        splashBgOverlay.classList.remove('hidden');
+        splashCard.className =
+          'relative z-10 w-full max-w-xl rounded-[2rem] bg-[#FCF6F2]/92 backdrop-blur-xl border-2 border-white shadow-[0_24px_60px_-15px_rgba(34,24,18,0.28)] p-6 sm:p-10 text-center animate-popIn';
+      } else {
+        splashCustomBgImage.classList.add('hidden');
+        splashBgOverlay.classList.add('hidden');
+
+        if (activePreset.isDark) {
+          splashCard.className =
+            'relative z-10 w-full max-w-xl rounded-[2rem] bg-[#221812]/80 backdrop-blur-xl border border-[#C58B59]/35 text-[#FCF6F2] shadow-[0_24px_60px_-15px_rgba(0,0,0,0.6)] p-6 sm:p-10 text-center animate-popIn';
+          titleEl.className =
+            'font-display text-3xl sm:text-4xl md:text-[2.6rem] font-bold text-[#FCF6F2] leading-tight mb-3 break-words';
+          subtitleEl.className =
+            'text-[#F4EEE3]/90 text-sm sm:text-base md:text-lg leading-relaxed max-w-md mx-auto mb-8 break-words';
+          return;
+        } else {
+          splashCard.className =
+            'relative z-10 w-full max-w-xl rounded-[2rem] bg-[#FCF6F2]/90 backdrop-blur-xl border-2 border-white shadow-[0_24px_60px_-15px_rgba(132,22,34,0.22)] p-6 sm:p-10 text-center animate-popIn';
+        }
+      }
+
+      titleEl.className =
+        'font-display text-3xl sm:text-4xl md:text-[2.6rem] font-bold text-[#221812] leading-tight mb-3 break-words';
+      subtitleEl.className =
+        'text-[#6E2430]/85 text-sm sm:text-base md:text-lg leading-relaxed max-w-md mx-auto mb-8 break-words';
+    }
+
+    /**
+     * Merender surat permohonan maaf & nama pasangan.
+     */
+    function renderLetter() {
+      const partner = appState.letter.partnerName.trim() || DEFAULT_STATE.letter.partnerName;
+      const sender = appState.letter.senderName.trim() || DEFAULT_STATE.letter.senderName;
+
+      document.getElementById('headerCoupleLabel').textContent = `Untuk ${partner} ☕`;
+      document.getElementById('partnerNameDisplay').textContent = partner;
+      document.getElementById('senderNameDisplay').textContent = sender;
+      document.getElementById('letterSubtitleDisplay').textContent =
+        appState.letter.subtitle.trim() || DEFAULT_STATE.letter.subtitle;
+      document.getElementById('letterBodyDisplay').textContent =
+        appState.letter.body.trim() || DEFAULT_STATE.letter.body;
+      document.getElementById('forgiveResponseTitle').textContent =
+        appState.letter.forgiveTitle.trim() || DEFAULT_STATE.letter.forgiveTitle;
+      document.getElementById('forgiveResponseDesc').textContent =
+        appState.letter.forgiveDesc.trim() || DEFAULT_STATE.letter.forgiveDesc;
+    }
+
+    /**
+     * Merender galeri foto kenangan romantis dengan fallback gambar aman.
+     */
+    function renderGallery() {
+      const grid = document.getElementById('photoGalleryGrid');
+      grid.innerHTML = '';
+
+      appState.photos.forEach((photo, idx) => {
+        const card = document.createElement('figure');
+        card.className =
+          'group rounded-3xl bg-[#FCF6F2]/95 backdrop-blur-sm border border-[#C58B59]/35 shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden flex flex-col';
+
+        const imgWrapper = document.createElement('div');
+        imgWrapper.className = 'relative aspect-[4/3] w-full bg-[#F4EEE3] overflow-hidden';
+
+        const img = document.createElement('img');
+        img.src = photo.src || createMemoryPlaceholder(`Foto ${idx + 1}`, 'F4EEE3', '841622', '☕');
+        img.alt = photo.caption || `Foto kenangan ${idx + 1}`;
+        img.loading = 'lazy';
+        img.className = 'w-full h-full object-cover group-hover:scale-105 transition-transform duration-500';
+        img.onerror = () => {
+          img.onerror = null;
+          img.src = createMemoryPlaceholder(`Kenangan ${idx + 1}`, 'F4EEE3', '841622', '☕');
+        };
+
+        const badge = document.createElement('span');
+        badge.className =
+          'absolute top-3 left-3 px-3 py-1 rounded-full bg-[#FCF6F2]/95 backdrop-blur-xs text-[#841622] border border-[#C58B59]/30 text-[11px] font-bold shadow-xs';
+        badge.textContent = photo.dateLabel || `Kenangan #${idx + 1}`;
+
+        imgWrapper.appendChild(img);
+        imgWrapper.appendChild(badge);
+
+        const captionBox = document.createElement('figcaption');
+        captionBox.className = 'p-5 flex-1 flex items-center';
+
+        const captionText = document.createElement('p');
+        captionText.className = 'text-[#221812] text-sm sm:text-[0.95rem] leading-relaxed font-medium';
+        captionText.textContent = photo.caption || 'Momen manis kita berdua.';
+
+        captionBox.appendChild(captionText);
+        card.appendChild(imgWrapper);
+        card.appendChild(captionBox);
+        grid.appendChild(card);
+      });
+    }
+
+    /**
+     * =========================================================================
+     * INTERAKSI LUCU DI TAMPILAN DEPAN & HALAMAN RESPONS
+     * =========================================================================
+     */
+    function setupInteractiveButtons() {
+      const btnOpenLetter = document.getElementById('btnOpenLetter');
+      const btnStillMad = document.getElementById('btnStillMad');
+      const jokeText = document.getElementById('ngambekJokeText');
+
+      btnOpenLetter.addEventListener('click', () => {
+        appState.viewMode = 'letter';
+        saveState(false);
+        renderViewMode();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        spawnConfetti(28);
+      });
+
+      const jokes = [
+        'Eits, kapibaranya udah nyiapin kopi hangat, coba klik tombol marun di sebelahnya ya! ☕😜',
+        'Tombolnya malu kalau kamu masih ngambek sama kapibara lucu ini~ 🥺🐾',
+        'Jangan lama-lama cemberutnya, nanti kopinya keburu dingin! 🙈✨',
+        'Yaudah deh, tapi peluk + kopi kenangan tetap berlaku ya! 🤗☕',
+      ];
+
+      function dodgeMadButton() {
+        ngambekCount += 1;
+        const maxX = window.innerWidth < 640 ? 65 : 110;
+        const maxY = window.innerWidth < 640 ? 22 : 32;
+        const randX = Math.round((Math.random() * 2 - 1) * maxX);
+        const randY = Math.round((Math.random() * 2 - 1) * maxY);
+
+        btnStillMad.style.transform = `translate(${randX}px, ${randY}px)`;
+        jokeText.textContent = jokes[(ngambekCount - 1) % jokes.length];
+      }
+
+      btnStillMad.addEventListener('mouseenter', () => {
+        if (window.innerWidth >= 640 && ngambekCount < 4) {
+          dodgeMadButton();
+        }
+      });
+
+      btnStillMad.addEventListener('click', () => {
+        dodgeMadButton();
+      });
+
+      // Tombol respons di akhir surat
+      const btnForgive = document.getElementById('btnForgive');
+      const btnHugReward = document.getElementById('btnHugReward');
+      const forgiveBox = document.getElementById('forgiveResponseBox');
+      const forgiveTitle = document.getElementById('forgiveResponseTitle');
+      const forgiveDesc = document.getElementById('forgiveResponseDesc');
+
+      btnForgive.addEventListener('click', () => {
+        forgiveTitle.textContent = appState.letter.forgiveTitle.trim() || DEFAULT_STATE.letter.forgiveTitle;
+        forgiveDesc.textContent = appState.letter.forgiveDesc.trim() || DEFAULT_STATE.letter.forgiveDesc;
+        forgiveBox.classList.remove('hidden');
+        spawnConfetti(55);
+        showToast('Yeay! Terima kasih sudah memaafkan ❤️', '🎉');
+      });
+
+      btnHugReward.addEventListener('click', () => {
+        forgiveTitle.textContent = 'Peluk Erat Hangat Buat Kamu! 🤗💕';
+        forgiveDesc.textContent =
+          'Peluk terhangat sudah dikirimkan penuh sayang! Aku janji bakal lebih menjaga perasaan kamu.';
+        forgiveBox.classList.remove('hidden');
+        spawnConfetti(35);
+        showToast('Peluk hangat siap diberikan!', '🤗');
+      });
+
+      // Tombol lihat kembali tampilan depan
+      document.getElementById('btnPreviewSplash').addEventListener('click', () => {
+        appState.viewMode = 'splash';
+        saveState(false);
+        renderViewMode();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    }
+
+    /**
+     * Memunculkan efek konfeti kopi, hati & bintang lucu.
+     */
+    function spawnConfetti(count = 40) {
+      const layer = document.getElementById('confettiLayer');
+      const symbols = ['☕', '❤️', '✨', '🐾', '🤎', '🥐', '⭐'];
+
+      for (let i = 0; i < count; i++) {
+        const piece = document.createElement('span');
+        piece.className = 'confetti-piece select-none';
+        piece.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+        piece.style.left = `${Math.random() * 100}vw`;
+        piece.style.fontSize = `${16 + Math.random() * 16}px`;
+        const duration = 2.2 + Math.random() * 2.1;
+        piece.style.animationDuration = `${duration}s`;
+        piece.style.animationDelay = `${Math.random() * 0.45}s`;
+
+        layer.appendChild(piece);
+
+        setTimeout(() => {
+          piece.remove();
+        }, (duration + 0.6) * 1000);
+      }
+    }
+
+    /**
+     * =========================================================================
+     * PANEL KUSTOMISASI (DRAWER, TABS, INPUT LIVE, FOTO & RESET)
+     * =========================================================================
+     */
+    let activeCustomizerTab = 'splash';
+
+    function setupCustomizer() {
+      const backdrop = document.getElementById('customizerBackdrop');
+      const drawer = document.getElementById('customizerDrawer');
+      const btnClose = document.getElementById('btnCloseCustomizer');
+      const btnDone = document.getElementById('btnDoneCustomizer');
+
+      function openDrawer(tabName = 'splash') {
+        switchCustomizerTab(tabName);
+        syncCustomizerInputs();
+        backdrop.classList.remove('hidden');
+        requestAnimationFrame(() => {
+          drawer.classList.remove('translate-x-full');
+        });
+      }
+
+      function closeDrawer() {
+        drawer.classList.add('translate-x-full');
+        setTimeout(() => {
+          backdrop.classList.add('hidden');
+        }, 280);
+      }
+
+      document.querySelectorAll('[data-open-customizer]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const targetTab = btn.getAttribute('data-open-customizer') || 'splash';
+          openDrawer(targetTab);
+        });
+      });
+
+      btnClose.addEventListener('click', closeDrawer);
+      btnDone.addEventListener('click', () => {
+        saveState(true, 'Semua kustomisasi tersimpan!');
+        closeDrawer();
+      });
+      backdrop.addEventListener('click', closeDrawer);
+
+      // Tab switcher
+      document.querySelectorAll('[data-customizer-tab]').forEach((tabBtn) => {
+        tabBtn.addEventListener('click', () => {
+          switchCustomizerTab(tabBtn.getAttribute('data-customizer-tab'));
+        });
+      });
+
+      // Input Tampilan Depan
+      document.getElementById('inputSplashTitle').addEventListener('input', (e) => {
+        appState.splash.title = e.target.value;
+        renderSplash();
+        saveState(false);
+      });
+
+      document.getElementById('inputSplashSubtitle').addEventListener('input', (e) => {
+        appState.splash.subtitle = e.target.value;
+        renderSplash();
+        saveState(false);
+      });
+
+      document.getElementById('inputSplashBtnText').addEventListener('input', (e) => {
+        appState.splash.buttonText = e.target.value;
+        renderSplash();
+        saveState(false);
+      });
+
+      // Preset warna/gradien background depan
+      document.querySelectorAll('[data-bg-preset]').forEach((presetBtn) => {
+        presetBtn.addEventListener('click', () => {
+          appState.splash.bgPreset = presetBtn.getAttribute('data-bg-preset');
+          highlightBgPreset();
+          renderSplash();
+          saveState(true, 'Tema background depan diperbarui!');
+        });
+      });
+
+      // Upload file gambar background tampilan depan
+      document.getElementById('inputSplashBgFile').addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        readFileAsDataUrl(file, (dataUrl) => {
+          appState.splash.customBgImage = dataUrl;
+          document.getElementById('inputSplashBgUrl').value = '';
+          renderSplash();
+          saveState(true, 'Background gambar depan dipasang!');
+        });
+        e.target.value = '';
+      });
+
+      // Pakai URL gambar background tampilan depan
+      document.getElementById('btnApplySplashBgUrl').addEventListener('click', () => {
+        const url = document.getElementById('inputSplashBgUrl').value.trim();
+        if (!url) {
+          showToast('Masukkan link gambar terlebih dahulu.', '💡');
+          return;
+        }
+        appState.splash.customBgImage = url;
+        renderSplash();
+        saveState(true, 'Background gambar dari URL dipasang!');
+      });
+
+      // Hapus gambar background kustom
+      document.getElementById('btnClearCustomSplashBg').addEventListener('click', () => {
+        appState.splash.customBgImage = '';
+        document.getElementById('inputSplashBgUrl').value = '';
+        renderSplash();
+        saveState(true, 'Kembali ke background tema Kopi Kenangan.');
+      });
+
+      // Input Surat & Nama Pasangan
+      document.getElementById('inputPartnerName').addEventListener('input', (e) => {
+        appState.letter.partnerName = e.target.value;
+        renderLetter();
+        saveState(false);
+      });
+
+      document.getElementById('inputSenderName').addEventListener('input', (e) => {
+        appState.letter.senderName = e.target.value;
+        renderLetter();
+        saveState(false);
+      });
+
+      document.getElementById('inputLetterSubtitle').addEventListener('input', (e) => {
+        appState.letter.subtitle = e.target.value;
+        renderLetter();
+        saveState(false);
+      });
+
+      document.getElementById('inputLetterBody').addEventListener('input', (e) => {
+        appState.letter.body = e.target.value;
+        renderLetter();
+        saveState(false);
+      });
+
+      document.getElementById('inputForgiveTitle').addEventListener('input', (e) => {
+        appState.letter.forgiveTitle = e.target.value;
+        saveState(false);
+      });
+
+      document.getElementById('inputForgiveDesc').addEventListener('input', (e) => {
+        appState.letter.forgiveDesc = e.target.value;
+        saveState(false);
+      });
+
+      // Tambah item foto baru
+      document.getElementById('btnAddPhotoItem').addEventListener('click', () => {
+        const nextNum = appState.photos.length + 1;
+        appState.photos.push({
+          id: `photo-${Date.now()}`,
+          src: createMemoryPlaceholder(`Kenangan Baru ${nextNum}`, 'F4EEE3', '841622', '☕'),
+          caption: 'Tulis cerita manis di balik foto ini...',
+          dateLabel: `Kenangan #${nextNum}`,
+        });
+        renderGallery();
+        renderCustomizerPhotoList();
+        saveState(true, 'Slot foto kenangan baru ditambahkan!');
+      });
+
+      // Reset ke bawaan
+      document.getElementById('btnResetDefaults').addEventListener('click', () => {
+        appState = structuredClone(DEFAULT_STATE);
+        saveState(false);
+        renderAll();
+        showToast('Semua pengaturan dikembalikan ke bawaan Kapibara & Kopi Kenangan.', '🔄');
+      });
+    }
+
+    function switchCustomizerTab(tabName) {
+      activeCustomizerTab = tabName;
+
+      document.querySelectorAll('[data-customizer-tab]').forEach((btn) => {
+        const isActive = btn.getAttribute('data-customizer-tab') === tabName;
+        if (isActive) {
+          btn.className =
+            'customizer-tab flex-1 py-2.5 px-3 rounded-t-xl text-xs sm:text-sm font-bold border-b-2 border-[#841622] text-[#841622] bg-[#F4EEE3]/80 transition-all cursor-pointer';
+        } else {
+          btn.className =
+            'customizer-tab flex-1 py-2.5 px-3 rounded-t-xl text-xs sm:text-sm font-bold border-b-2 border-transparent text-[#6E2430]/75 hover:text-[#221812] transition-all cursor-pointer';
+        }
+      });
+
+      document.getElementById('tabPanelSplash').classList.toggle('hidden', tabName !== 'splash');
+      document.getElementById('tabPanelLetter').classList.toggle('hidden', tabName !== 'letter');
+      document.getElementById('tabPanelGallery').classList.toggle('hidden', tabName !== 'gallery');
+
+      if (tabName === 'gallery') {
+        renderCustomizerPhotoList();
+      }
+    }
+
+    function syncCustomizerInputs() {
+      document.getElementById('inputSplashTitle').value = appState.splash.title;
+      document.getElementById('inputSplashSubtitle').value = appState.splash.subtitle;
+      document.getElementById('inputSplashBtnText').value = appState.splash.buttonText;
+
+      const bgImg = appState.splash.customBgImage || '';
+      document.getElementById('inputSplashBgUrl').value = bgImg.startsWith('data:') ? '' : bgImg;
+
+      document.getElementById('inputPartnerName').value = appState.letter.partnerName;
+      document.getElementById('inputSenderName').value = appState.letter.senderName;
+      document.getElementById('inputLetterSubtitle').value = appState.letter.subtitle;
+      document.getElementById('inputLetterBody').value = appState.letter.body;
+      document.getElementById('inputForgiveTitle').value = appState.letter.forgiveTitle;
+      document.getElementById('inputForgiveDesc').value = appState.letter.forgiveDesc;
+
+      highlightBgPreset();
+      if (activeCustomizerTab === 'gallery') {
+        renderCustomizerPhotoList();
+      }
+    }
+
+    function highlightBgPreset() {
+      document.querySelectorAll('[data-bg-preset]').forEach((btn) => {
+        const isSelected = btn.getAttribute('data-bg-preset') === appState.splash.bgPreset;
+        if (isSelected) {
+          btn.classList.add('border-[#841622]', 'bg-[#F4EEE3]', 'shadow-xs');
+          btn.classList.remove('border-[#C58B59]/35', 'bg-white');
+        } else {
+          btn.classList.remove('border-[#841622]', 'bg-[#F4EEE3]', 'shadow-xs');
+          btn.classList.add('border-[#C58B59]/35', 'bg-white');
+        }
+      });
+    }
+
+    /**
+     * Merender daftar editor untuk tiap foto kenangan di panel kustomisasi.
+     */
+    function renderCustomizerPhotoList() {
+      const container = document.getElementById('customizerPhotoList');
+      container.innerHTML = '';
+
+      appState.photos.forEach((photo, index) => {
+        const item = document.createElement('div');
+        item.className = 'p-4 rounded-2xl bg-[#F4EEE3]/70 border border-[#C58B59]/35 space-y-3';
+
+        // Header item foto + tombol hapus
+        const topRow = document.createElement('div');
+        topRow.className = 'flex items-center justify-between gap-2';
+
+        const titleSpan = document.createElement('span');
+        titleSpan.className = 'text-xs font-bold text-[#841622]';
+        titleSpan.textContent = `Foto Kenangan #${index + 1}`;
+
+        topRow.appendChild(titleSpan);
+
+        if (appState.photos.length > 1) {
+          const btnRemove = document.createElement('button');
+          btnRemove.type = 'button';
+          btnRemove.className = 'text-xs font-semibold text-[#BC1412] hover:underline cursor-pointer';
+          btnRemove.textContent = 'Hapus';
+          btnRemove.addEventListener('click', () => {
+            appState.photos.splice(index, 1);
+            renderGallery();
+            renderCustomizerPhotoList();
+            saveState(true, 'Foto dihapus dari galeri.');
+          });
+          topRow.appendChild(btnRemove);
+        }
+
+        item.appendChild(topRow);
+
+        // Preview kecil + tombol upload file
+        const previewRow = document.createElement('div');
+        previewRow.className = 'flex items-center gap-3';
+
+        const thumb = document.createElement('img');
+        thumb.src = photo.src;
+        thumb.alt = `Preview ${index + 1}`;
+        thumb.className = 'w-16 h-16 rounded-xl object-cover border border-[#C58B59]/40 bg-white shrink-0';
+        thumb.onerror = () => {
+          thumb.onerror = null;
+          thumb.src = createMemoryPlaceholder(`Foto ${index + 1}`, 'F4EEE3', '841622', '☕');
+        };
+
+        const uploadLabel = document.createElement('label');
+        uploadLabel.className =
+          'flex-1 px-3 py-2.5 rounded-xl bg-white hover:bg-[#FCF6F2] border border-dashed border-[#C58B59] text-center text-xs font-semibold text-[#841622] cursor-pointer transition-colors';
+        uploadLabel.textContent = '📤 Upload Foto dari Perangkat';
+
+        const fileInput = document.createElement('input');
+        fileInput.type = 'file';
+        fileInput.accept = 'image/*';
+        fileInput.className = 'hidden';
+        fileInput.addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          readFileAsDataUrl(file, (dataUrl) => {
+            appState.photos[index].src = dataUrl;
+            renderGallery();
+            renderCustomizerPhotoList();
+            saveState(true, `Foto #${index + 1} diperbarui!`);
+          });
+        });
+
+        uploadLabel.appendChild(fileInput);
+        previewRow.appendChild(thumb);
+        previewRow.appendChild(uploadLabel);
+        item.appendChild(previewRow);
+
+        // Input URL foto alternatif
+        const urlInput = document.createElement('input');
+        urlInput.type = 'text';
+        urlInput.placeholder = 'Atau masukkan URL / link gambar...';
+        urlInput.value = (photo.src || '').startsWith('data:') ? '' : photo.src;
+        urlInput.className =
+          'w-full px-3 py-2 rounded-xl bg-white border border-[#C58B59]/40 focus:border-[#841622] outline-none text-xs';
+        urlInput.addEventListener('change', (e) => {
+          const val = e.target.value.trim();
+          if (val) {
+            appState.photos[index].src = val;
+            renderGallery();
+            renderCustomizerPhotoList();
+            saveState(true, `URL foto #${index + 1} disimpan!`);
+          }
+        });
+        item.appendChild(urlInput);
+
+        // Input label waktu/momen singkat
+        const badgeInput = document.createElement('input');
+        badgeInput.type = 'text';
+        badgeInput.maxLength = 35;
+        badgeInput.placeholder = 'Label momen (contoh: Ngopi Sore Bareng)';
+        badgeInput.value = photo.dateLabel || '';
+        badgeInput.className =
+          'w-full px-3 py-2 rounded-xl bg-white border border-[#C58B59]/40 focus:border-[#841622] outline-none text-xs';
+        badgeInput.addEventListener('input', (e) => {
+          appState.photos[index].dateLabel = e.target.value;
+          renderGallery();
+          saveState(false);
+        });
+        item.appendChild(badgeInput);
+
+        // Input caption romantis
+        const captionInput = document.createElement('textarea');
+        captionInput.rows = 2;
+        captionInput.maxLength = 220;
+        captionInput.placeholder = 'Tulis caption romantis untuk foto ini...';
+        captionInput.value = photo.caption || '';
+        captionInput.className =
+          'w-full px-3 py-2 rounded-xl bg-white border border-[#C58B59]/40 focus:border-[#841622] outline-none text-xs resize-none';
+        captionInput.addEventListener('input', (e) => {
+          appState.photos[index].caption = e.target.value;
+          renderGallery();
+          saveState(false);
+        });
+        item.appendChild(captionInput);
+
+        container.appendChild(item);
+      });
+    }
+
+    /**
+     * Membaca file gambar menggunakan FileReader dengan kompresi ringan via canvas
+     * agar lebih aman disimpan ke localStorage tanpa cepat penuh.
+     */
+    function readFileAsDataUrl(file, callback) {
+      if (!file.type.startsWith('image/')) {
+        showToast('Mohon pilih file gambar (JPG, PNG, WebP).', '⚠️');
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = (event) => {
+        const img = new Image();
+        img.onload = () => {
+          try {
+            const maxDim = 1000;
+            let { width, height } = img;
+            if (width > maxDim || height > maxDim) {
+              if (width > height) {
+                height = Math.round((height * maxDim) / width);
+                width = maxDim;
+              } else {
+                width = Math.round((width * maxDim) / height);
+                height = maxDim;
+              }
+            }
+
+            const canvas = document.createElement('canvas');
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, width, height);
+
+            const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.82);
+            callback(compressedDataUrl);
+          } catch (err) {
+            callback(event.target.result);
+          }
+        };
+        img.onerror = () => {
+          callback(event.target.result);
+        };
+        img.src = event.target.result;
+      };
+      reader.onerror = () => {
+        showToast('Gagal membaca file gambar.', '⚠️');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    /**
+     * =========================================================================
+     * INISIALISASI APLIKASI
+     * =========================================================================
+     */
+    document.addEventListener('DOMContentLoaded', () => {
+      renderAll();
+      setupInteractiveButtons();
+      setupCustomizer();
+    });
+  </script>
+</body>
+</html>
